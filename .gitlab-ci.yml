@@ -177,7 +177,7 @@ package-ms-paiements:
 deploy:
   stage: deploy
   script:
-    - echo "Déploiement des microservices..."
+    - echo "Deploiement des microservices"
     - echo "MS-PRODUITS: Port 8081"
     - echo "MS-COMMANDES: Port 8082"
     - echo "MS-PAIEMENTS: Port 8083"
@@ -186,4 +186,3 @@ deploy:
   when: manual
   environment:
     name: production
-    url: https://votre-environnement.com
