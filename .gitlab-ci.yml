@@ -1,0 +1,189 @@
+# GitLab CI/CD Configuration pour Microservices Spring Boot
+# Basé sur le modèle: https://gitlab.com/samanecorp-bootcampjava/bootcamp5/springboot/parametragesschool/-/blob/main/.gitlab-ci.yml
+
+image: maven:3.9-eclipse-temurin-17
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version"
+
+stages:
+  - build
+  - test
+  - package
+  - deploy
+
+# Cache Maven dependencies
+cache:
+  paths:
+    - .m2/repository/
+
+# Build MS-PRODUITS
+build-ms-produits:
+  stage: build
+  script:
+    - echo "Building MS-PRODUITS..."
+    - cd MS-PRODUITS
+    - mvn $MAVEN_CLI_OPTS clean compile
+  artifacts:
+    paths:
+      - MS-PRODUITS/target/*.jar
+    expire_in: 1 hour
+  only:
+    - main
+    - develop
+    - merge_requests
+
+# Build MS-COMMANDES
+build-ms-commandes:
+  stage: build
+  script:
+    - echo "Building MS-COMMANDES..."
+    - cd MS-COMMANDES
+    - mvn $MAVEN_CLI_OPTS clean compile
+  artifacts:
+    paths:
+      - MS-COMMANDES/target/*.jar
+    expire_in: 1 hour
+  only:
+    - main
+    - develop
+    - merge_requests
+
+# Build MS-PAIEMENTS
+build-ms-paiements:
+  stage: build
+  script:
+    - echo "Building MS-PAIEMENTS..."
+    - cd MS-PAIEMENTS
+    - mvn $MAVEN_CLI_OPTS clean compile
+  artifacts:
+    paths:
+      - MS-PAIEMENTS/target/*.jar
+    expire_in: 1 hour
+  only:
+    - main
+    - develop
+    - merge_requests
+
+# Test MS-PRODUITS
+test-ms-produits:
+  stage: test
+  script:
+    - echo "Testing MS-PRODUITS..."
+    - cd MS-PRODUITS
+    - mvn $MAVEN_CLI_OPTS test
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - MS-PRODUITS/target/surefire-reports/TEST-*.xml
+    paths:
+      - MS-PRODUITS/target/surefire-reports/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+    - merge_requests
+
+# Test MS-COMMANDES
+test-ms-commandes:
+  stage: test
+  script:
+    - echo "Testing MS-COMMANDES..."
+    - cd MS-COMMANDES
+    - mvn $MAVEN_CLI_OPTS test
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - MS-COMMANDES/target/surefire-reports/TEST-*.xml
+    paths:
+      - MS-COMMANDES/target/surefire-reports/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+    - merge_requests
+
+# Test MS-PAIEMENTS
+test-ms-paiements:
+  stage: test
+  script:
+    - echo "Testing MS-PAIEMENTS..."
+    - cd MS-PAIEMENTS
+    - mvn $MAVEN_CLI_OPTS test
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - MS-PAIEMENTS/target/surefire-reports/TEST-*.xml
+    paths:
+      - MS-PAIEMENTS/target/surefire-reports/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+    - merge_requests
+
+# Package MS-PRODUITS
+package-ms-produits:
+  stage: package
+  script:
+    - echo "Packaging MS-PRODUITS..."
+    - cd MS-PRODUITS
+    - mvn $MAVEN_CLI_OPTS clean package -DskipTests
+  artifacts:
+    paths:
+      - MS-PRODUITS/target/*.jar
+    expire_in: 1 day
+  only:
+    - main
+    - tags
+
+# Package MS-COMMANDES
+package-ms-commandes:
+  stage: package
+  script:
+    - echo "Packaging MS-COMMANDES..."
+    - cd MS-COMMANDES
+    - mvn $MAVEN_CLI_OPTS clean package -DskipTests
+  artifacts:
+    paths:
+      - MS-COMMANDES/target/*.jar
+    expire_in: 1 day
+  only:
+    - main
+    - tags
+
+# Package MS-PAIEMENTS
+package-ms-paiements:
+  stage: package
+  script:
+    - echo "Packaging MS-PAIEMENTS..."
+    - cd MS-PAIEMENTS
+    - mvn $MAVEN_CLI_OPTS clean package -DskipTests
+  artifacts:
+    paths:
+      - MS-PAIEMENTS/target/*.jar
+    expire_in: 1 day
+  only:
+    - main
+    - tags
+
+# Déploiement (à configurer selon votre environnement)
+deploy:
+  stage: deploy
+  script:
+    - echo "Déploiement des microservices..."
+    - echo "MS-PRODUITS: Port 8081"
+    - echo "MS-COMMANDES: Port 8082"
+    - echo "MS-PAIEMENTS: Port 8083"
+    # Ajoutez ici vos commandes de déploiement
+    # Exemple: docker build, kubectl apply, etc.
+  only:
+    - main
+  when: manual
+  environment:
+    name: production
+    url: https://votre-environnement.com
