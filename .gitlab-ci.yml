@@ -171,18 +171,10 @@ package-ms-paiements:
     - main
     - tags
 
-# Déploiement (à configurer selon votre environnement)
-# Ajoutez ici vos commandes de déploiement
-# Exemple: docker build, kubectl apply, etc.
 deploy:
   stage: deploy
   script:
-    - echo "Deploiement des microservices"
-    - echo "MS-PRODUITS: Port 8081"
-    - echo "MS-COMMANDES: Port 8082"
-    - echo "MS-PAIEMENTS: Port 8083"
+    - echo "Deployment placeholder"
   only:
     - main
   when: manual
-  environment:
-    name: production
