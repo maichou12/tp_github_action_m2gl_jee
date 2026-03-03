@@ -30,6 +30,7 @@ build-ms-produits:
       - MS-PRODUITS/target/*.jar
     expire_in: 1 hour
   only:
+    - master
     - main
     - develop
     - merge_requests
@@ -46,6 +47,7 @@ build-ms-commandes:
       - MS-COMMANDES/target/*.jar
     expire_in: 1 hour
   only:
+    - master
     - main
     - develop
     - merge_requests
@@ -62,6 +64,7 @@ build-ms-paiements:
       - MS-PAIEMENTS/target/*.jar
     expire_in: 1 hour
   only:
+    - master
     - main
     - develop
     - merge_requests
@@ -82,6 +85,7 @@ test-ms-produits:
       - MS-PRODUITS/target/surefire-reports/
     expire_in: 1 week
   only:
+    - master
     - main
     - develop
     - merge_requests
@@ -102,6 +106,7 @@ test-ms-commandes:
       - MS-COMMANDES/target/surefire-reports/
     expire_in: 1 week
   only:
+    - master
     - main
     - develop
     - merge_requests
@@ -122,6 +127,7 @@ test-ms-paiements:
       - MS-PAIEMENTS/target/surefire-reports/
     expire_in: 1 week
   only:
+    - master
     - main
     - develop
     - merge_requests
@@ -138,6 +144,7 @@ package-ms-produits:
       - MS-PRODUITS/target/*.jar
     expire_in: 1 day
   only:
+    - master
     - main
     - tags
 
@@ -153,6 +160,7 @@ package-ms-commandes:
       - MS-COMMANDES/target/*.jar
     expire_in: 1 day
   only:
+    - master
     - main
     - tags
 
@@ -168,6 +176,7 @@ package-ms-paiements:
       - MS-PAIEMENTS/target/*.jar
     expire_in: 1 day
   only:
+    - master
     - main
     - tags
 
